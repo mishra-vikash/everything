@@ -1,0 +1,384 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#152d3b">
+  <title>Flagstaff Winter Weekend · December 27–28, 2026</title>
+  <style>
+    :root {
+      color-scheme: light;
+      --ink: #182d39;
+      --muted: #516570;
+      --navy: #152d3b;
+      --deep: #0e202d;
+      --teal: #17685f;
+      --teal-light: #e1f1eb;
+      --gold: #f5c778;
+      --paper: #f6f4ee;
+      --white: #fffefa;
+      --line: #d9e0da;
+      --radius: 22px;
+      --shadow: 0 12px 32px rgba(24, 45, 57, .07);
+    }
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; scroll-padding-top: 75px; }
+    body {
+      margin: 0;
+      background: var(--paper);
+      color: var(--ink);
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+      line-height: 1.55;
+      -webkit-font-smoothing: antialiased;
+    }
+    a { color: var(--teal); text-underline-offset: 3px; }
+    a:hover { color: #0d514a; }
+    button, input { font: inherit; }
+    button, a, input { -webkit-tap-highlight-color: transparent; }
+    :focus-visible { outline: 3px solid #bd7522; outline-offset: 4px; }
+    .icons { position: absolute; width: 0; height: 0; overflow: hidden; }
+    .icon { width: 21px; height: 21px; flex: 0 0 auto; fill: none; stroke: currentColor; stroke-width: 1.7; stroke-linecap: round; stroke-linejoin: round; }
+    .wrap { width: min(1100px, calc(100% - 48px)); margin: 0 auto; }
+    .topbar { background: var(--deep); color: #f4f6f1; }
+    .topbar .wrap { display: flex; align-items: center; justify-content: space-between; gap: 18px; min-height: 64px; }
+    .brand { display: inline-flex; align-items: center; gap: 10px; font-size: .9rem; font-weight: 700; letter-spacing: .025em; }
+    .brand .icon { color: var(--gold); width: 27px; height: 27px; }
+    .nav { display: flex; flex-wrap: wrap; align-items: center; gap: 18px; }
+    .nav a { color: #d5e4e4; text-decoration: none; font-size: .85rem; font-weight: 600; }
+    .nav a:hover { color: var(--gold); }
+    .print {
+      display: inline-flex; align-items: center; gap: 7px;
+      border: 1px solid #526a74; color: #f2f5f1; background: transparent;
+      border-radius: 999px; padding: 7px 13px; cursor: pointer; font-size: .84rem;
+    }
+    .print:hover { background: #294653; }
+    .print .icon { width: 16px; height: 16px; }
+    .hero { overflow: hidden; background: var(--navy); color: #fffdf5; }
+    .hero-inner { position: relative; min-height: 342px; display: flex; align-items: center; }
+    .hero-copy { position: relative; z-index: 1; padding: 40px 0 45px; width: 54%; }
+    .eyebrow { margin: 0 0 13px; font-weight: 750; text-transform: uppercase; font-size: .72rem; letter-spacing: .19em; color: var(--teal); }
+    .hero .eyebrow { color: var(--gold); }
+    h1, h2, h3, p { margin-top: 0; }
+    h1, h2 { font-family: Georgia, "Times New Roman", serif; font-weight: 500; }
+    h1 { font-size: clamp(3.1rem, 6.4vw, 5.5rem); line-height: .98; letter-spacing: -.045em; margin: 0 0 18px; }
+    .hero-copy > p:not(.eyebrow) { color: #c8dce0; font-size: 1.05rem; max-width: 410px; margin-bottom: 22px; }
+    .chips { display: flex; flex-wrap: wrap; gap: 8px; }
+    .chip { display: inline-flex; align-items: center; gap: 7px; border: 1px solid #56717a; background: rgba(15,34,45,.55); padding: 6px 11px; border-radius: 999px; font-size: .78rem; font-weight: 650; white-space: nowrap; }
+    .chip .icon { width: 15px; height: 15px; color: var(--gold); }
+    .hero-art { position: absolute; width: 66%; height: 100%; right: -5%; bottom: 0; pointer-events: none; }
+    .hero-art svg { width: 100%; height: 100%; display: block; }
+    .hero-art::after { content: ""; position: absolute; inset: 0; background: linear-gradient(90deg, var(--navy), transparent 24%); }
+    main { padding: 34px 0 44px; }
+    .overview { display: grid; grid-template-columns: repeat(4, 1fr); gap: 12px; margin-bottom: 37px; }
+    .highlight { display: flex; align-items: center; gap: 12px; padding: 15px; border: 1px solid var(--line); background: var(--white); border-radius: 17px; text-decoration: none; color: var(--ink); }
+    .highlight:hover { color: var(--ink); border-color: #83aaa0; }
+    .highlight .badge, .activity-icon { display: grid; place-items: center; flex: 0 0 auto; }
+    .highlight .badge { width: 40px; height: 40px; border-radius: 12px; background: var(--teal-light); color: var(--teal); }
+    .highlight strong { display: block; font-size: .9rem; line-height: 1.25; }
+    .highlight small { display: block; color: var(--muted); font-size: .74rem; margin-top: 2px; }
+    .section-heading { display: flex; align-items: end; justify-content: space-between; gap: 12px; margin-bottom: 18px; }
+    .section-heading .eyebrow { margin-bottom: 4px; }
+    h2 { font-size: clamp(2rem, 4vw, 3rem); line-height: 1.12; letter-spacing: -.035em; margin-bottom: 0; }
+    .section-heading > p { color: var(--muted); font-size: .88rem; margin: 0 0 4px; }
+    .days { display: grid; grid-template-columns: 1.12fr .88fr; gap: 20px; align-items: start; }
+    .day { background: var(--white); border: 1px solid var(--line); border-radius: var(--radius); box-shadow: var(--shadow); overflow: hidden; }
+    .day-head { padding: 22px 24px 20px; background: #e3f0e9; border-bottom: 1px solid #c8dfd3; }
+    .day-two .day-head { background: #f4e9d4; border-color: #e7d6b8; }
+    .day-label { display: flex; align-items: center; gap: 8px; color: var(--teal); font-size: .72rem; letter-spacing: .15em; text-transform: uppercase; font-weight: 800; margin: 0 0 6px; }
+    .day-two .day-label { color: #79501e; }
+    .day-head h3 { font-family: Georgia, "Times New Roman", serif; font-size: clamp(1.55rem, 3vw, 2rem); letter-spacing: -.035em; line-height: 1.18; font-weight: 500; margin: 0 0 4px; }
+    .day-head .sub { color: #425d57; margin: 0; font-size: .9rem; }
+    .day-two .sub { color: #71552e; }
+    .timeline { padding: 7px 23px 15px; margin: 0; list-style: none; }
+    .event { display: grid; grid-template-columns: 92px 1fr; gap: 13px; padding: 13px 0; border-bottom: 1px solid #e7ebe5; }
+    .event:last-child { border-bottom: 0; }
+    .time { color: var(--muted); font-size: .8rem; font-weight: 750; line-height: 1.35; padding-top: 4px; font-variant-numeric: tabular-nums; }
+    .event-title { font-weight: 730; font-size: 1rem; display: flex; align-items: center; gap: 8px; line-height: 1.35; }
+    .event-title .icon { width: 19px; height: 19px; color: var(--teal); }
+    .event p { color: var(--muted); margin: 4px 0 0; font-size: .86rem; line-height: 1.45; }
+    .event a { font-weight: 650; }
+    .event.feature .event-title { color: var(--teal); }
+    .lower { display: grid; grid-template-columns: 1fr 1fr; gap: 20px; margin-top: 26px; align-items: start; }
+    .panel { border: 1px solid var(--line); border-radius: var(--radius); padding: 23px 24px; background: var(--white); box-shadow: var(--shadow); }
+    .panel h2 { font-size: 1.8rem; margin-bottom: 13px; }
+    .panel h3 { font-size: 1rem; margin: 0 0 3px; }
+    .panel p { color: var(--muted); font-size: .9rem; margin-bottom: 12px; }
+    .panel p:last-child { margin-bottom: 0; }
+    .booking { display: grid; gap: 14px; }
+    .booking-item { display: flex; gap: 12px; align-items: start; }
+    .booking-item .activity-icon { width: 36px; height: 36px; border-radius: 11px; background: var(--teal-light); color: var(--teal); }
+    .booking-item p { margin: 0; }
+    .booking-item a { font-weight: 680; }
+    .check-head { display: flex; align-items: center; justify-content: space-between; gap: 10px; }
+    .check-head h2 { margin-bottom: 0; }
+    .count { color: var(--teal); font-size: .8rem; font-weight: 750; white-space: nowrap; }
+    .progress { height: 7px; background: #e4e9e1; border-radius: 99px; margin: 14px 0 10px; overflow: hidden; }
+    .progress > span { display: block; height: 100%; width: 0; background: var(--teal); border-radius: inherit; transition: width .2s ease; }
+    .checklist { display: grid; }
+    .checklist label { display: flex; align-items: start; gap: 10px; padding: 9px 0; border-bottom: 1px solid #e7ebe5; cursor: pointer; font-size: .92rem; }
+    .checklist label:last-child { border-bottom: 0; }
+    .checklist input { accent-color: var(--teal); width: 18px; height: 18px; margin: 3px 0 0; flex: 0 0 auto; }
+    .checklist input:checked + span { color: var(--muted); text-decoration: line-through; }
+    .reset { border: 0; background: transparent; color: var(--teal); font-size: .82rem; padding: 8px 0 0; cursor: pointer; text-decoration: underline; text-underline-offset: 3px; }
+    .optional { margin-top: 24px; padding: 20px 24px; border-radius: var(--radius); border: 1px solid #d8dcca; background: #edf0e5; }
+    .optional h2 { font-size: 1.65rem; margin: 0 0 8px; }
+    .optional p { font-size: .92rem; color: #46594f; margin: 0 0 12px; }
+    .parks { display: flex; flex-wrap: wrap; gap: 8px; }
+    .parks a { border: 1px solid #b6c9b8; background: #f8faf2; border-radius: 999px; padding: 6px 12px; font-size: .82rem; font-weight: 650; text-decoration: none; }
+    footer { border-top: 1px solid var(--line); padding: 17px 0 24px; color: var(--muted); font-size: .82rem; }
+    footer .wrap { display: flex; justify-content: space-between; flex-wrap: wrap; gap: 8px; }
+    @media (max-width: 850px) {
+      .overview { grid-template-columns: repeat(2, 1fr); }
+      .hero-art { width: 65%; right: -8%; }
+      .event { grid-template-columns: 75px 1fr; gap: 8px; }
+      .timeline { padding-left: 17px; padding-right: 17px; }
+      .days { gap: 13px; }
+    }
+    @media (max-width: 680px) {
+      .wrap { width: min(100% - 28px, 540px); }
+      .topbar .wrap { min-height: 54px; gap: 9px; }
+      .brand { font-size: .82rem; gap: 6px; }
+      .brand .icon { width: 23px; height: 23px; }
+      .nav { gap: 9px; }
+      .nav a { font-size: .75rem; }
+      .nav a:last-of-type { display: none; }
+      .print { padding: 6px 9px; }
+      .print span { display: none; }
+      .hero-inner { display: block; min-height: 0; }
+      .hero-copy { width: 100%; padding: 26px 0 4px; }
+      .hero-copy > p:not(.eyebrow) { font-size: .95rem; margin-bottom: 14px; }
+      h1 { font-size: clamp(3rem, 12vw, 4.5rem); margin-bottom: 12px; }
+      .hero-art { position: relative; width: calc(100% + 28px); height: 160px; margin-left: -14px; right: auto; }
+      .hero-art svg { width: 100%; height: 100%; }
+      .hero-art::after { background: linear-gradient(180deg, var(--navy), transparent 18%); }
+      main { padding-top: 19px; }
+      .overview { gap: 8px; margin-bottom: 26px; }
+      .highlight { padding: 10px; gap: 8px; border-radius: 13px; }
+      .highlight .badge { width: 32px; height: 32px; border-radius: 9px; }
+      .highlight .icon { width: 18px; height: 18px; }
+      .highlight strong { font-size: .8rem; }
+      .highlight small { font-size: .67rem; }
+      .days, .lower { grid-template-columns: 1fr; gap: 14px; }
+      .section-heading { align-items: start; flex-direction: column; gap: 3px; }
+      .day-head, .panel, .optional { padding: 18px; }
+      .event { grid-template-columns: 78px 1fr; }
+      .lower { margin-top: 17px; }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      html { scroll-behavior: auto; }
+      *, *::before, *::after { transition: none !important; }
+    }
+    @media print {
+      :root { --paper: white; --white: white; --shadow: none; }
+      body { font-size: 10pt; }
+      .wrap { width: 100%; }
+      .topbar, .hero-art, .overview, .reset, footer { display: none; }
+      .hero { background: white; color: var(--ink); }
+      .hero-inner { min-height: 0; display: block; }
+      .hero-copy { width: 100%; padding: 0 0 12px; }
+      .hero .eyebrow, .hero-copy > p:not(.eyebrow) { color: var(--muted); }
+      h1 { font-size: 32pt; }
+      .chip { color: var(--ink); background: white; border-color: var(--line); }
+      main { padding: 0; }
+      .days, .lower { display: block; }
+      .day, .panel, .optional { box-shadow: none; margin-bottom: 12px; break-inside: avoid; }
+      .day-head { background: white; }
+      a { color: var(--ink); }
+      .event { padding: 6px 0; }
+    }
+  </style>
+</head>
+<body>
+  <svg class="icons" aria-hidden="true" xmlns="http://www.w3.org/2000/svg">
+    <symbol id="i-mountain" viewBox="0 0 24 24"><path d="M2 20 9 7l4 7 3-5 6 11H2Z"/><path d="m6.8 11 2.2 2 2.3-2.3M14.5 11.5l1.5 1.4 1.7-1.5"/></symbol>
+    <symbol id="i-calendar" viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="16" rx="3"/><path d="M7 3v4m10-4v4M3 10h18"/></symbol>
+    <symbol id="i-moon" viewBox="0 0 24 24"><path d="M20.5 15.2A8.5 8.5 0 0 1 8.8 3.5 8.5 8.5 0 1 0 20.5 15.2Z"/><path d="M17 3v5m-2.5-2.5h5"/></symbol>
+    <symbol id="i-snow" viewBox="0 0 24 24"><path d="M12 2v20M3.3 7l17.4 10M3.3 17 20.7 7M9 4l3 3 3-3M9 20l3-3 3 3M3.8 10l4.2-1-1-4M20.2 14 16 15l1 4M3.8 14l4.2 1-1 4M20.2 10 16 9l1-4"/></symbol>
+    <symbol id="i-star" viewBox="0 0 24 24"><path d="m12 2 2.5 7.2L22 12l-7.5 2.8L12 22l-2.5-7.2L2 12l7.5-2.8L12 2Z"/></symbol>
+    <symbol id="i-paw" viewBox="0 0 24 24"><ellipse cx="5" cy="8" rx="2" ry="3"/><ellipse cx="10" cy="5" rx="2" ry="3"/><ellipse cx="15.5" cy="5.5" rx="2" ry="3"/><ellipse cx="20" cy="9" rx="2" ry="3"/><path d="M5.5 18c0-2.5 3-3.5 4-6 1-2.2 4-2.2 5.3 0 1.4 2.5 4 3.5 4 6 0 3-3 3.5-6.5 2-3.5 1.5-6.8 1-6.8-2Z"/></symbol>
+    <symbol id="i-car" viewBox="0 0 24 24"><path d="m4 11 2-6h12l2 6m-17 0h18v7H3zM5 18v3m14-3v3M6 14h3m6 0h3"/></symbol>
+    <symbol id="i-bed" viewBox="0 0 24 24"><path d="M3 20V5m18 15v-8H3m3 0V8h5v4m2 0V7h6a2 2 0 0 1 2 2v3M3 17h18"/></symbol>
+    <symbol id="i-food" viewBox="0 0 24 24"><path d="M5 3v7a3 3 0 0 0 6 0V3M8 3v18m11 0V3c-4 3-5 8-5 12h5"/></symbol>
+    <symbol id="i-ticket" viewBox="0 0 24 24"><path d="M3 6h18v4a2 2 0 0 0 0 4v4H3v-4a2 2 0 0 0 0-4V6Zm12 0v3m0 2v2m0 2v3"/></symbol>
+    <symbol id="i-print" viewBox="0 0 24 24"><path d="M7 8V3h10v5M7 17H3v-8h18v8h-4M7 14h10v7H7zM17 11h1"/></symbol>
+    <symbol id="i-clock" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l4 2"/></symbol>
+    <symbol id="i-pin" viewBox="0 0 24 24"><path d="M20 10c0 5-8 12-8 12S4 15 4 10a8 8 0 1 1 16 0Z"/><circle cx="12" cy="10" r="2.5"/></symbol>
+    <symbol id="i-pack" viewBox="0 0 24 24"><rect x="4" y="7" width="16" height="14" rx="4"/><path d="M9 7V5a3 3 0 0 1 6 0v2M7 15h10v4H7z"/></symbol>
+  </svg>
+  <header>
+    <div class="topbar">
+      <div class="wrap">
+        <div class="brand"><svg class="icon" aria-hidden="true"><use href="#i-mountain"/></svg> Arizona Field Guide</div>
+        <nav class="nav" aria-label="Itinerary navigation">
+          <a href="#day-one">Day 1</a>
+          <a href="#day-two">Day 2</a>
+          <a href="#checklist">Checklist</a>
+          <button type="button" class="print" id="print-button" aria-label="Print itinerary"><svg class="icon" aria-hidden="true"><use href="#i-print"/></svg><span>Print</span></button>
+        </nav>
+      </div>
+    </div>
+    <section class="hero" aria-labelledby="page-title">
+      <div class="wrap hero-inner">
+        <div class="hero-copy">
+          <p class="eyebrow">Northern Arizona · Winter 2026</p>
+          <h1 id="page-title">Flagstaff<br>Winter Weekend</h1>
+          <p>A relaxed winter getaway with stars, holiday lights and a wildlife safari.</p>
+          <div class="chips">
+            <span class="chip"><svg class="icon" aria-hidden="true"><use href="#i-calendar"/></svg> Dec 27–28</span>
+            <span class="chip"><svg class="icon" aria-hidden="true"><use href="#i-moon"/></svg> 1 night · 2 days</span>
+            <span class="chip"><svg class="icon" aria-hidden="true"><use href="#i-moon"/></svg> Relaxed pace</span>
+          </div>
+        </div>
+        <div class="hero-art" aria-hidden="true">
+          <svg viewBox="0 0 740 380" preserveAspectRatio="xMidYMid slice" xmlns="http://www.w3.org/2000/svg">
+            <defs>
+              <linearGradient id="sky" x1="0" y1="0" x2="0" y2="1"><stop stop-color="#152d3b"/><stop offset=".55" stop-color="#335969"/><stop offset="1" stop-color="#84a6a3"/></linearGradient>
+              <linearGradient id="snowcap" x1="0" y1="0" x2=".6" y2="1"><stop stop-color="#e9f2ee"/><stop offset="1" stop-color="#96b8bf"/></linearGradient>
+              <linearGradient id="front" x1="0" y1="0" x2="0" y2="1"><stop stop-color="#234b48"/><stop offset="1" stop-color="#102d30"/></linearGradient>
+              <g id="pine"><path d="M0 0 7 15 3 14 11 27 6 25 15 39 3 36 3 44 -3 44 -3 36 -15 39 -6 25 -11 27 -3 14 -7 15Z" fill="currentColor"/></g>
+              <g id="spark"><path d="M0 -5 1 -1 5 0 1 1 0 5 -1 1 -5 0 -1 -1Z" fill="#f5d38d"/></g>
+            </defs>
+            <rect width="740" height="380" fill="url(#sky)"/>
+            <circle cx="571" cy="69" r="34" fill="#f4d49a"/>
+            <circle cx="582" cy="59" r="28" fill="#254553"/>
+            <g fill="#dcebe6" opacity=".85">
+              <circle cx="80" cy="42" r="1.4"/><circle cx="115" cy="79" r="1.3"/><circle cx="153" cy="25" r="1.6"/><circle cx="183" cy="64" r="1"/><circle cx="214" cy="94" r="1.3"/><circle cx="254" cy="40" r="1.4"/><circle cx="286" cy="76" r="1.2"/><circle cx="315" cy="19" r="1.6"/><circle cx="345" cy="57" r="1.1"/><circle cx="381" cy="89" r="1.4"/><circle cx="414" cy="29" r="1.3"/><circle cx="447" cy="68" r="1.5"/><circle cx="478" cy="32" r="1.1"/><circle cx="507" cy="94" r="1.4"/><circle cx="622" cy="23" r="1.5"/><circle cx="653" cy="79" r="1.3"/><circle cx="693" cy="39" r="1.4"/><circle cx="710" cy="100" r="1.2"/>
+            </g>
+            <use href="#spark" x="232" y="18"/><use href="#spark" x="396" y="50"/><use href="#spark" x="667" y="48"/>
+            <path d="M0 206 85 151 125 168 201 110 251 144 330 99 397 143 477 108 554 156 639 117 740 170 740 380 0 380Z" fill="#577e88"/>
+            <path d="M0 245 98 179 151 200 257 124 305 153 389 83 478 157 520 130 596 180 654 142 740 197 740 380 0 380Z" fill="#75969d"/>
+            <path d="m151 200 106-76 48 29 84-70 89 74 42-27 76 50-60-24-18 9-37-22-16 15-30-28-21 9-25-35-17 24-19-8-27 32-24-9-38 32-18-11-42 27Z" fill="url(#snowcap)"/>
+            <path d="M389 83 366 160 320 214 392 175 421 210 478 157Z" fill="#4f737e"/>
+            <path d="m389 83 17 40 17 10 12 26 19 8-30-38Z" fill="#a9c2c4"/>
+            <path d="M0 260 66 225 123 241 194 203 251 220 310 199 381 235 442 212 510 233 592 196 657 221 740 194 740 380 0 380Z" fill="#395f64"/>
+            <path d="M0 285 96 253 171 269 248 240 316 267 394 244 477 266 562 233 646 258 740 236 740 380 0 380Z" fill="#2c5354"/>
+            <g color="#214447">
+              <use href="#pine" transform="translate(45 219) scale(.8)"/><use href="#pine" transform="translate(76 231) scale(.75)"/><use href="#pine" transform="translate(112 224) scale(1.05)"/><use href="#pine" transform="translate(154 238) scale(.8)"/><use href="#pine" transform="translate(199 218) scale(1.1)"/><use href="#pine" transform="translate(242 241) scale(.8)"/><use href="#pine" transform="translate(285 230) scale(1)"/><use href="#pine" transform="translate(335 245) scale(.8)"/><use href="#pine" transform="translate(375 231) scale(1.15)"/><use href="#pine" transform="translate(426 238) scale(.9)"/><use href="#pine" transform="translate(470 228) scale(1.1)"/><use href="#pine" transform="translate(516 236) scale(.9)"/><use href="#pine" transform="translate(556 216) scale(1.2)"/><use href="#pine" transform="translate(608 225) scale(1)"/><use href="#pine" transform="translate(652 205) scale(1.4)"/><use href="#pine" transform="translate(709 217) scale(1.2)"/>
+            </g>
+            <path d="M0 300 Q105 268 210 307 T420 301 T610 293 T740 277 V380 H0Z" fill="url(#front)"/>
+            <g color="#143337">
+              <use href="#pine" transform="translate(29 238) scale(1.65)"/><use href="#pine" transform="translate(84 261) scale(1.2)"/><use href="#pine" transform="translate(139 254) scale(1.5)"/><use href="#pine" transform="translate(192 278) scale(1.1)"/><use href="#pine" transform="translate(505 278) scale(1.15)"/><use href="#pine" transform="translate(559 258) scale(1.6)"/><use href="#pine" transform="translate(618 246) scale(1.8)"/><use href="#pine" transform="translate(686 230) scale(2.1)"/><use href="#pine" transform="translate(731 243) scale(1.8)"/>
+            </g>
+            <path d="M0 363 Q132 330 252 352 T477 354 T740 326 V380 H0Z" fill="#102d30"/>
+            <path d="M257 353 Q353 339 418 349 T556 348" fill="none" stroke="#60817b" stroke-width="2" opacity=".55"/>
+          </svg>
+        </div>
+      </div>
+    </section>
+  </header>
+  <main class="wrap">
+    <div class="overview" aria-label="Trip highlights">
+      <a class="highlight" href="#day-one"><span class="badge"><svg class="icon" aria-hidden="true"><use href="#i-bed"/></svg></span><span><strong>Easy afternoon</strong><small>Sunday in Flagstaff</small></span></a>
+      <a class="highlight" href="#day-one"><span class="badge"><svg class="icon" aria-hidden="true"><use href="#i-star"/></svg></span><span><strong>Lowell Observatory</strong><small>Sunday evening</small></span></a>
+      <a class="highlight" href="#day-one"><span class="badge"><svg class="icon" aria-hidden="true"><use href="#i-moon"/></svg></span><span><strong>Holiday lights</strong><small>Little America</small></span></a>
+      <a class="highlight" href="#day-two"><span class="badge"><svg class="icon" aria-hidden="true"><use href="#i-paw"/></svg></span><span><strong>Bearizona</strong><small>Monday morning</small></span></a>
+    </div>
+    <div class="section-heading">
+      <div><p class="eyebrow">The schedule</p><h2>Your two-day itinerary</h2></div>
+      <p>All times are local Arizona time.</p>
+    </div>
+    <div class="days">
+      <section class="day" id="day-one" aria-labelledby="day-one-title">
+        <div class="day-head">
+          <p class="day-label"><svg class="icon" aria-hidden="true"><use href="#i-calendar"/></svg> Day 1 · Sunday</p>
+          <h3 id="day-one-title">Rest, stars &amp; lights</h3>
+          <p class="sub">December 27, 2026 · Overnight in Flagstaff</p>
+        </div>
+        <ol class="timeline">
+          <li class="event"><div class="time">9–10 AM</div><div><div class="event-title"><svg class="icon" aria-hidden="true"><use href="#i-car"/></svg> Leave Phoenix</div><p>Allow roughly 2½–3 hours to Flagstaff, plus winter traffic delays.</p></div></li>
+          <li class="event"><div class="time">11:30 AM–1 PM</div><div><div class="event-title"><svg class="icon" aria-hidden="true"><use href="#i-pin"/></svg> Arrive in Flagstaff</div><p>Have lunch after arrival. Try <a href="https://pitajungle.com/locations/flagstaff/">Pita Jungle</a> or <a href="https://fatolivesflagstaff.com/">Fat Olives</a>.</p></div></li>
+          <li class="event"><div class="time">After lunch</div><div><div class="event-title"><svg class="icon" aria-hidden="true"><use href="#i-pin"/></svg> Free time</div><p>Take a short downtown stroll if you feel like it, or head to the Airbnb when check-in opens at 4 PM.</p></div></li>
+          <li class="event feature"><div class="time">4–5:15 PM</div><div><div class="event-title"><svg class="icon" aria-hidden="true"><use href="#i-bed"/></svg> Airbnb check-in &amp; rest</div><p>Settle in at your booked Airbnb. Leave extra time to rest.</p></div></li>
+          <li class="event feature"><div class="time">5:30–6 PM</div><div><div class="event-title"><svg class="icon" aria-hidden="true"><use href="#i-moon"/></svg> Little America Holiday Lights</div><p>Short viewing stop. Call <a href="tel:+19287797900">928-779-7900</a> to confirm visitor parking and walking access.</p></div></li>
+          <li class="event feature"><div class="time">6:30–7:45 PM</div><div><div class="event-title"><svg class="icon" aria-hidden="true"><use href="#i-star"/></svg> Lowell Observatory</div><p>Explore exhibits and try telescope viewing if skies are clear. Leave early if anyone feels tired.</p></div></li>
+          <li class="event"><div class="time">8–8:45 PM</div><div><div class="event-title"><svg class="icon" aria-hidden="true"><use href="#i-food"/></svg> Dinner</div><p>Try <a href="https://flagstaffdelhipalace.com/">Delhi Palace</a> or <a href="https://himalayangrill.com/">Himalayan Grill</a>. Confirm holiday hours.</p></div></li>
+          <li class="event"><div class="time">9 PM</div><div><div class="event-title"><svg class="icon" aria-hidden="true"><use href="#i-bed"/></svg> Return to Airbnb</div></div></li>
+        </ol>
+      </section>
+      <section class="day day-two" id="day-two" aria-labelledby="day-two-title">
+        <div class="day-head">
+          <p class="day-label"><svg class="icon" aria-hidden="true"><use href="#i-calendar"/></svg> Day 2 · Monday</p>
+          <h3 id="day-two-title">Wildlife &amp; home</h3>
+          <p class="sub">December 28, 2026 · Williams, Arizona</p>
+        </div>
+        <ol class="timeline">
+          <li class="event"><div class="time">8–9 AM</div><div><div class="event-title"><svg class="icon" aria-hidden="true"><use href="#i-food"/></svg> Breakfast</div><p>Eat at the Airbnb if convenient.</p></div></li>
+          <li class="event"><div class="time">9–9:30 AM</div><div><div class="event-title"><svg class="icon" aria-hidden="true"><use href="#i-bed"/></svg> Pack &amp; check out</div><p>Follow your Airbnb checkout time.</p></div></li>
+          <li class="event"><div class="time">9:30 AM</div><div><div class="event-title"><svg class="icon" aria-hidden="true"><use href="#i-car"/></svg> Drive to Williams</div><p>Head west on I-40 toward Bearizona.</p></div></li>
+          <li class="event feature"><div class="time">10:15 AM–noon</div><div><div class="event-title"><svg class="icon" aria-hidden="true"><use href="#i-paw"/></svg> Bearizona Wildlife Park</div><p>Enjoy the drive-through safari. Walk through the exhibits only if everyone feels up to it.</p></div></li>
+          <li class="event"><div class="time">12–1 PM</div><div><div class="event-title"><svg class="icon" aria-hidden="true"><use href="#i-food"/></svg> Lunch in Williams</div><p>Take a break before heading home.</p></div></li>
+          <li class="event"><div class="time">1 PM</div><div><div class="event-title"><svg class="icon" aria-hidden="true"><use href="#i-car"/></svg> Leave for Phoenix</div><p>Allow extra time for winter roads and holiday traffic.</p></div></li>
+          <li class="event"><div class="time">3:30–4:30 PM</div><div><div class="event-title"><svg class="icon" aria-hidden="true"><use href="#i-pin"/></svg> Estimated arrival</div><p>Timing depends on your destination and road conditions.</p></div></li>
+        </ol>
+      </section>
+    </div>
+    <div class="lower">
+      <section class="panel" id="booking" aria-labelledby="booking-title">
+        <p class="eyebrow">Before you go</p>
+        <h2 id="booking-title">Bookings &amp; details</h2>
+        <div class="booking">
+          <div class="booking-item"><span class="activity-icon"><svg class="icon" aria-hidden="true"><use href="#i-star"/></svg></span><div><h3><a href="https://lowell.edu/visit/buy-tickets/">Lowell Observatory</a></h3><p>General admission is listed at $35 per adult and $20 for ages 6–17. Telescope viewing depends on weather.</p></div></div>
+          <div class="booking-item"><span class="activity-icon"><svg class="icon" aria-hidden="true"><use href="#i-moon"/></svg></span><div><h3><a href="https://flagstaff.littleamerica.com/holidays-at-little-america/">Little America Holiday Lights</a></h3><p>Visit only for the lights. Call <a href="tel:+19287797900">928-779-7900</a> to confirm access and parking for non-guests.</p></div></div>
+          <div class="booking-item"><span class="activity-icon"><svg class="icon" aria-hidden="true"><use href="#i-paw"/></svg></span><div><h3><a href="https://bearizona.com/tickets/">Bearizona tickets</a></h3><p>Adult admission is listed at $30 on weekdays and $35 on weekends. Holiday prices may vary.</p></div></div>
+        </div>
+      </section>
+      <section class="panel" id="checklist" aria-labelledby="checklist-title">
+        <p class="eyebrow">Travel preparation</p>
+        <div class="check-head"><h2 id="checklist-title">Trip checklist</h2><span class="count" id="count" aria-live="polite">0 of 8 ready</span></div>
+        <div class="progress" role="progressbar" aria-label="Checklist progress" aria-valuemin="0" aria-valuemax="8" aria-valuenow="0"><span id="progress-bar"></span></div>
+        <div class="checklist" id="check-items">
+          <label><input type="checkbox" name="hotel"><span>Confirm Airbnb check-in and checkout</span></label>
+          <label><input type="checkbox" name="tubing"><span>Check how everyone feels before each outing</span></label>
+          <label><input type="checkbox" name="lowell"><span>Check Lowell tickets and evening programs</span></label>
+          <label><input type="checkbox" name="lights"><span>Confirm Little America visitor parking</span></label>
+          <label><input type="checkbox" name="bearizona"><span>Check Bearizona tickets and holiday hours</span></label>
+          <label><input type="checkbox" name="winter"><span>Pack warm layers, gloves and grippy shoes</span></label>
+          <label><input type="checkbox" name="supplies"><span>Pack water, snacks, chargers and personal essentials</span></label>
+          <label><input type="checkbox" name="roads"><span>Check weather and <a href="https://www.az511.gov/">AZ 511</a> road conditions</span></label>
+        </div>
+        <button type="button" class="reset" id="reset-checklist">Clear checklist</button>
+      </section>
+    </div>
+    <section class="optional" aria-labelledby="optional-title">
+      <p class="eyebrow">If you have extra time</p>
+      <h2 id="optional-title">Optional national park stops</h2>
+      <p>With family feeling unwell, keep the main schedule light. If everyone feels better, Walnut Canyon and Sunset Crater offer shorter visits near Flagstaff. The Grand Canyon South Rim needs a much earlier start on Day 2. Check winter access and fees first.</p>
+      <div class="parks">
+        <a href="https://www.nps.gov/waca/">Walnut Canyon ↗</a>
+        <a href="https://www.nps.gov/sucr/">Sunset Crater ↗</a>
+        <a href="https://www.nps.gov/grca/">Grand Canyon ↗</a>
+      </div>
+    </section>
+  </main>
+  <footer><div class="wrap"><span>Flagstaff Winter Weekend · December 27–28, 2026</span><span>Times are estimates. Skip optional stops when anyone needs rest. Confirm holiday hours before visiting.</span></div></footer>
+  <script>
+    (function () {
+      var items = Array.prototype.slice.call(document.querySelectorAll('#check-items input'));
+      var count = document.getElementById('count');
+      var bar = document.getElementById('progress-bar');
+      var progress = document.querySelector('.progress');
+      var key = 'flagstaff-weekend-2026-checklist';
+      function update() {
+        var total = items.filter(function (item) { return item.checked; }).length;
+        count.textContent = total + ' of ' + items.length + ' ready';
+        bar.style.width = (100 * total / items.length) + '%';
+        progress.setAttribute('aria-valuenow', String(total));
+        var saved = {};
+        items.forEach(function (item) { saved[item.name] = item.checked; });
+        try { localStorage.setItem(key, JSON.stringify(saved)); } catch (error) {}
+      }
+      try {
+        var saved = JSON.parse(localStorage.getItem(key) || '{}');
+        items.forEach(function (item) { item.checked = saved[item.name] === true; });
+      } catch (error) {}
+      items.forEach(function (item) { item.addEventListener('change', update); });
+      document.getElementById('reset-checklist').addEventListener('click', function () {
+        items.forEach(function (item) { item.checked = false; });
+        update();
+      });
+      document.getElementById('print-button').addEventListener('click', function () { window.print(); });
+      update();
+    }());
+  </script>
+</body>
+</html>
