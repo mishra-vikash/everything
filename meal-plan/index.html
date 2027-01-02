@@ -1,0 +1,76 @@
+<!doctype html>
+<html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>The vegetarian week · 1,800 kcal meal plan</title>
+<style>
+*{box-sizing:border-box}body{margin:auto;max-width:1040px;padding:24px;background:#faf8f0;color:#183f32;font:16px/1.5 system-ui}header{background:#153e32;color:ivory;padding:clamp(22px,5vw,54px);border-radius:26px;position:relative;overflow:hidden}h1,h2,h3{font:normal 2rem/1.1 Georgia;margin:10px 0}h1{font-size:clamp(36px,5.6vw,64px);letter-spacing:-.045em}small,strong{font:bold 12px system-ui;letter-spacing:.11em;text-transform:uppercase}header small{color:#d7ea98}header svg{position:absolute;width:25%;right:-2%;top:-14%;transform:rotate(-20deg)}nav,#days,.row{display:flex;align-items:center;gap:6px;flex-wrap:wrap}nav{margin:20px 0;border-bottom:1px solid #cfd6c8;padding-bottom:12px}button{font:600 15px system-ui;color:inherit;background:none;border:0;border-radius:12px;cursor:pointer;padding:12px 16px}button:hover{background:#e8ebd8}button[aria-pressed=true]{background:#183f32;color:white}#days button{flex:1;padding:12px 0;background:#e8ebdd}#days button[aria-pressed=true]{background:#d4eb8c;color:#173e30}.row{justify-content:space-between;margin:20px 0 10px}article,details,.box{background:white;border:1px solid #dedfd5;border-radius:16px;padding:20px;margin:10px 0}article{display:grid;grid-template-columns:115px 1fr auto;gap:18px}article>b{font-size:15px}h3{font-size:25px;margin:4px 0 8px}p{margin:6px 0;color:#475b52}strong{color:#956025}summary{cursor:pointer;font-weight:600}label{display:flex;align-items:center;gap:12px;padding:10px 0;border-bottom:1px solid #eee}input{width:20px;height:20px;accent-color:#185642}input:checked+span{text-decoration:line-through;color:#737970}.grid{display:grid;grid-template-columns:1fr 1fr;gap:0 14px}#week button{display:flex;justify-content:space-between;text-align:left;width:100%;border-bottom:1px solid #ddd;gap:10px}em{font-style:normal;color:#586e61;font-weight:400}footer{font-size:14px;margin:24px 0}a{color:inherit}
+@media(max-width:720px){body{padding:12px}header svg{width:80px;top:-19px;right:-20px}header small{font-size:10px}h1{max-width:240px}nav button{flex:1;padding:10px 3px;font-size:14px}article{display:flex;flex-wrap:wrap;justify-content:space-between;gap:8px;padding:16px}article div{order:3;width:100%}.grid{display:block}#days button{font-size:14px}.row h2{font-size:27px}}
+@media print{nav,#days,svg,button.reset{display:none}header{color:black;padding:0}article,.box{break-inside:avoid}body{padding:0}}
+</style>
+<header><small>Seven days &nbsp; / &nbsp; 1,800 kcal a day</small><h1>The vegetarian week</h1>High protein · Egg-free · No rice or roti
+<svg viewBox="0 0 260 260" aria-hidden="true"><circle cx="130" cy="130" r="128" fill="#f7efdb"/><circle cx="130" cy="130" r="111" fill="#e8c893"/><g id="fruit"></g></svg></header>
+<nav><button>Daily plan</button><button>Week</button><button>Groceries</button><button>Nutrition</button></nav>
+<main>
+<section><div id="days"></div><div id="menu"></div></section>
+<section hidden><h2>Weekly overview</h2><p>Average of 1,794 kcal per day. Select a day for portions and preparation.</p><div class="box" id="week"></div></section>
+<section hidden><div class="row"><h2>Shopping list</h2><button class="reset">Reset checks</button></div>One person · Seven days · Checks saved on this device<div class="grid" id="shop"></div></section>
+<section hidden><h2>Daily targets</h2><div class="box">1,800 kcal · 120–135 g protein · 35–45 g fiber · 50–60 g fat · 185–210 g carbohydrates<p>Keep added sugar low and measure oil. Allow up to 2 tsp a day, counting any extra oil you use.</p></div>
+<h3>Where nutrients come from</h3><div class="box">
+<b>Calcium, B12 and vitamin D</b><p>Milk, yogurt, calcium-set tofu and fortified products. Check labels for vitamin D and B12.</p>
+<b>Iron, folate and vitamin C</b><p>Pair beans, lentils and greens with peppers or lemon. Berries also supply vitamin C.</p>
+<b>Omega-3 (ALA), magnesium and zinc</b><p>Chia, ground flax and walnuts supply ALA. Include oats, pumpkin seeds and legumes for minerals.</p>
+<b>Potassium and iodine</b><p>Bananas, beans and avocado supply potassium. Dairy and a little iodized salt contribute iodine.</p></div>
+<p>These are planning targets. The menu has not been verified to meet every nutrient requirement. Increase fiber gradually and drink water throughout the day.</p></section>
+</main>
+<footer>Calories are estimates. Check your labels, especially for <a href="https://www.kachava.com/products/vanilla">Ka’Chava</a>, paneer and tofu. Weights for beans, lentils and quinoa are cooked and drained. Tofu estimates assume 100 kcal per 100 g.</footer>
+<script>
+const $=s=>document.querySelector(s), days='Monday Tuesday Wednesday Thursday Friday Saturday Sunday'.split(' ');
+for(let i=0;i<145;i++){
+ let r=97*Math.sqrt(i/145),a=i*2.4,x=130+r*Math.cos(a),y=130+r*Math.sin(a);
+ $('#fruit').innerHTML+='<ellipse cx="'+x+'" cy="'+y+'" rx="8" ry="4" fill="#fff0cc" transform="rotate('+i*37+' '+x+' '+y+')"/>';
+}
+for(let [x,y,c] of [[82,89,'#cb4441'],[118,83,'#ed6050'],[93,125,'#ec6555'],[130,121,'#c84341'],[148,162,'#344065'],[181,144,'#465580'],[178,180,'#303f69'],[115,185,'#455684']])$('#fruit').innerHTML+='<circle cx="'+x+'" cy="'+y+'" r="18" fill="'+c+'"/><circle cx="'+(x-4)+'" cy="'+(y-6)+'" r="5" fill="white" opacity=".3"/>';
+$('#fruit').innerHTML+='<path fill="#5f8e46" d="M150 109Q137 65 179 45Q195 83 150 109M150 109Q200 74 219 112Q182 131 150 109"/>';
+const data=[
+['Berry almond','100 g berries, 8 g almonds','Berry spinach','120 g berries, 50 g spinach','1 banana and 16 g almonds','Rajma tofu bowl','150 g rajma, 200 g tofu, 200 g broccoli and bell peppers, 100 g Greek yogurt, 15 g pumpkin seeds, 1 tsp olive oil','Sauté tofu and vegetables in the oil. Warm the rajma, then top with yogurt and seeds.',448,397,198,645],
+['Apple cinnamon','100 g apple, 7 g walnuts, cinnamon','Mango lassi','125 g mango, cardamom','1 apple and 16 g walnuts','Chole and avocado salad','150 g chickpeas, 150 g tofu, 50 g avocado, 150 g Greek yogurt, 200 g cucumber, tomatoes and onions, 6 g pumpkin seeds','Toss with lemon, coriander and chaat masala. Fold in avocado and finish with yogurt and seeds.',450,400,200,650],
+['Mango cardamom','100 g mango, 7 g pistachios, cardamom','Chocolate banana','70 g banana, 5 g unsweetened cocoa','150 g cooked shelled edamame and 100 g cucumber','Palak tofu and moong dal','200 g whole moong, 200 g tofu, 200 g spinach, 150 g Greek yogurt, 1 tsp olive oil, 10 g pumpkin seeds, 30 g ginger, garlic and tomato','Cook aromatics in oil, wilt the spinach and stir in tofu. Serve with moong, yogurt and seeds.',451,399,197,655],
+['Chocolate banana','½ banana, 5 g cocoa, 6 g peanut butter','Tropical green','120 g pineapple, 50 g spinach','1 banana and 16 g peanut butter','Mexican protein bowl','150 g black beans, 200 g tofu, 70 g avocado, 200 g lettuce, tomatoes and peppers, 150 g Greek yogurt','Warm the beans and tofu. Layer over salad with avocado and lime-cilantro yogurt.',452,397,200,650],
+['Strawberry almond','150 g strawberries, 9 g almonds','Apple cinnamon','140 g apple, cinnamon','40 g roasted chana and 1 kiwi','Kala chana and mushrooms','150 g kala chana, 150 g tofu, 150 g mushrooms, 150 g Greek yogurt, 150 g mixed salad, 10 g pumpkin seeds, 1 tsp olive oil','Brown the mushrooms and tofu in oil. Add kala chana and serve with salad, yogurt and seeds.',452,398,195,655],
+['Cherry walnut','100 g cherries, 5 g walnuts','Strawberry flax','150 g strawberries, 5 g ground flaxseed','170 g Greek yogurt, 100 g berries and 8 g almonds','Paneer bhurji and masoor dal','100 g paneer, 150 g masoor dal, 200 g mushrooms, onions, spinach and peppers, 150 g Greek yogurt, 1 tsp olive oil','Sauté chopped vegetables, crumble in paneer and season. Serve with dal and yogurt.',448,400,196,640],
+['Banana peanut butter','½ banana, 8 g peanut butter','Chocolate cherry','100 g cherries, 5 g cocoa','60 g hummus, 150 g carrots and cucumber, 8 g pumpkin seeds','Mediterranean quinoa bowl','100 g quinoa, 100 g chickpeas, 150 g tofu, 40 g hummus, 150 g Greek yogurt, 200 g cucumber, tomatoes and lettuce','Combine quinoa, chickpeas, tofu and vegetables. Serve with hummus, yogurt, lemon and herbs.',452,400,195,640]];
+const nav=[...document.querySelectorAll('nav button')];
+function show(n){nav.forEach((b,i)=>{b.setAttribute('aria-pressed',i===n);document.querySelectorAll('section')[i].hidden=i!==n})}
+nav.forEach((b,i)=>b.onclick=()=>show(i));
+function total(d){return d.slice(8).reduce((a,b)=>a+b,100).toLocaleString('en-US')}
+function pick(i){
+ show(0);document.querySelectorAll('#days button').forEach((b,j)=>b.setAttribute('aria-pressed',i===j));
+ let d=data[i];
+ $('#menu').innerHTML='<div class="row"><h2>'+days[i]+'</h2><b>≈ '+total(d)+' kcal</b></div>'+[
+ ['11:30 AM','Overnight oats',d[0],d[1],'Mix with 40 g rolled oats, 170 g plain nonfat Greek yogurt, 10 g chia seeds, 10 g ground flaxseed and a splash of water. Refrigerate overnight.',d[8]],
+ ['2:00 PM','Ka’Chava smoothie',d[2],d[3],'Blend with 2 scoops Ka’Chava (240 kcal), 250 ml skim milk and ice. Thin with water as needed.',d[9]],
+ ['4:30 PM','Pre-workout','Afternoon snack',d[4],'',d[10]],
+ ['7:15 PM','Dinner',d[5],d[6],d[7],d[11]],
+ ['7:45 PM','Evening','Choose one','170 g nonfat Greek yogurt or 300 ml skim milk','Other options include 80 g shelled edamame or 120 g low-fat cottage cheese made with vegetarian enzymes.',100]
+ ].map(([t,k,h,p,m,c])=>'<article><b>'+t+'</b><div><strong>'+k+'</strong><h3>'+h+'</h3>'+p+(m?'<p>'+m+'</p>':'')+'</div><b>'+c+' kcal</b></article>').join('')
+}
+days.forEach((name,i)=>{
+ let d=data[i],b=document.createElement('button'),w=document.createElement('button');
+ b.textContent=name.slice(0,3);b.onclick=()=>pick(i);$('#days').append(b);
+ w.innerHTML='<span>'+name+'<br><em>'+d[0]+' oats · '+d[2]+' shake<br>'+d[5]+'</em></span><span>'+total(d)+'&nbsp;kcal</span>';w.onclick=()=>{pick(i);window.scrollTo(0,0)};$('#week').append(w)
+});
+pick((new Date().getDay()+6)%7);
+const list=[
+['Oats & shakes','Rolled oats · 280 g','Ka’Chava · 14 scoops','Skim milk · 1.75 L plus evening servings','Chia · 70 g','Ground flax · 75 g','Unsweetened cocoa · 15 g'],
+['Dairy & soy','Plain nonfat Greek yogurt · 2.36 kg plus evening servings','Tofu · 1.05 kg','Paneer · 100 g','Shelled edamame · 150 g','Evening choice × 7 · e.g. 1.19 kg extra yogurt'],
+['Beans & grains · cooked','Rajma · 150 g','Chickpeas · 250 g','Whole moong · 200 g','Black beans · 150 g','Kala chana · 150 g','Masoor dal · 150 g','Quinoa · 100 g','Roasted chana · 40 g','Hummus · 100 g'],
+['Fruit','Mixed berries · 320 g','Strawberries · 300 g','Apples · 3','Bananas · 4','Mango · 225 g','Pineapple · 120 g','Cherries · 200 g','Kiwi · 1','Avocado · 120 g flesh'],
+['Vegetables','Spinach · 300 g plus bhurji','Mushrooms · 150 g plus bhurji','Broccoli and peppers · 200 g','Bhurji vegetables · 200 g','Lettuce, cucumbers, peppers, carrots, onions and tomatoes · 1 kg','Ginger, garlic, lemon, lime and cilantro'],
+['Nuts & pantry','Almonds · 41 g','Walnuts · 28 g','Pistachios · 7 g','Pumpkin seeds · 49 g','Peanut butter · 30 g','Olive oil, iodized salt and chaat masala','Cinnamon and cardamom']];
+list.forEach(([title,...items])=>{
+ let box=document.createElement('div');box.className='box';box.innerHTML='<h3>'+title+'</h3>';
+ items.forEach(item=>{let l=document.createElement('label');l.innerHTML='<input type="checkbox"><span>'+item+'</span>';let c=l.firstChild,key='meal-plan:'+item;
+ try{c.checked=localStorage.getItem(key)==='1'}catch{}
+ c.onchange=()=>{try{localStorage.setItem(key,c.checked?'1':'0')}catch{}};box.append(l)});$('#shop').append(box)
+});
+$('.reset').onclick=()=>document.querySelectorAll('input:checked').forEach(c=>c.click())
+</script></html>
